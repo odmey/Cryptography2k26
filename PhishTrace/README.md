@@ -112,14 +112,29 @@ java -cp out Evaluate 30
 java -cp out Benchmark
 ```
 
-## Panduan Pengguna
+## Panduan Pengguna (UI Terbaru)
+Antarmuka `MainFrame` dilengkapi header banner, 3 kartu status real-time (**Email Aktif**, **Status Paket Bukti**, **KeyStore PKCS12**), konsol log terbingkai, serta indikator progres `SwingWorker` agar aplikasi tidak freeze saat operasi berjalan.
+
 1. **Import .eml**: pilih file `.eml` untuk parsing dan analisis indikator phishing.
 2. **Amankan Bukti**: masukkan password KeyStore (min. 6 karakter ASCII); paket bukti disimpan di `evidence/CASE-...`.
-3. **Backup KeyStore**: simpan salinan KeyStore ke lokasi terpisah; aplikasi meminta konfirmasi sebelum menimpa file yang sudah ada.
-4. **Verifikasi Paket**: pilih folder `CASE-...`; seluruh pemeriksaan kriptografi dan struktur dijalankan di background thread.
+3. **Verifikasi Paket**: pilih folder `CASE-...`; seluruh pemeriksaan kriptografi dan struktur dijalankan di background thread.
+4. **Backup KeyStore**: simpan salinan KeyStore ke lokasi terpisah; aplikasi meminta konfirmasi sebelum menimpa file yang sudah ada.
 5. **Ekspor Email**: tombol ini hanya aktif setelah verifikasi paket berhasil.
+6. **Bersihkan**: membersihkan tampilan log di konsol tanpa menghapus file atau kunci.
 
 **PENTING:** Jika KeyStore atau passwordnya hilang, paket bukti terenkripsi **tidak dapat dipulihkan**.
+
+## Ringkasan Hasil Pengujian Terbaru
+- **Kompilasi (`javac` JDK 21.0.8):** PASS (0 error, 0 warning)
+- **`SecurityTest`:** PASS (**45/45**) — kriptografi, manajemen kunci, alias ketat, backup/restore, integritas paket bukti
+- **`AnalyzerTest`:** PASS (**18/18**) — parser MIME/`message/rfc822`, sanitasi lampiran, indikator phishing
+- **`Evaluate 30`:** PASS (sanity check 2 sampel: `TP=1, FP=0, FN=0, TN=1`; bukan evaluasi akurasi statistik)
+- **`Benchmark`:** PASS — data tersimpan di `results/benchmark.csv` (10 KB–10 MB, rata-rata 10 repetisi setelah 3 warm-up)
+- **Pengujian GUI Manual (`GUI-01` s.d. `GUI-07`):** PASS (**7/7**) — buka aplikasi, import `.eml`, analisis phishing, enkripsi bukti, verifikasi paket valid, deteksi manipulasi laporan, dan ekspor email. *(Catatan: salah satu eksekusi analisis phishing teramati membutuhkan ~60 detik; disarankan untuk profiling lanjutan.)*
+
+## Repositori & Dokumen
+- **Repositori:** `https://github.com/odmey/Cryptography2k26.git`
+- **Paper Konferensi (IEEE, 3 halaman):** `PhishTrace_Revised_Conference_Paper.docx` / `PhishTrace_Revised_Conference_Paper.pdf`
 
 ## Threat Model & Keterbatasan
 - Tanda tangan `RSA-PSS` membuktikan bahwa manifest tidak diubah sejak ditandatangani oleh private key dalam KeyStore lokal, namun **tidak membuktikan identitas dunia nyata** tanpa PKI/CA tepercaya.

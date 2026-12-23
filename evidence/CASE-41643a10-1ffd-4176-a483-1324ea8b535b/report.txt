@@ -1,0 +1,23 @@
+Kasus: CASE-41643a10-1ffd-4176-a483-1324ea8b535b
+Waktu: 2026-12-22T08:19:52.216849400Z
+File sumber: phishing.eml
+SHA-256: 71cc8a111455b4f560e9eab3584a441694eaafbd271f59f5cd183dbdb14862fa
+Kunci enkripsi: b123d54c5cd068d41ff47bffe2a259a2ed78f97993afc971a03c33708916c5e3
+Kunci tanda tangan: 89a1abf36f1420b7c9c96cdb7f558017c6d29f80a6b9046cd884a46579af4ef2
+Kriptografi: SHA-256, AES-256-GCM, RSA-3072 OAEP, RSA-3072 PSS
+
+From    : Bank Contoh <cs@bankcontoh.example>
+To      : korban@kampus.example
+Subject : Segera verifikasi akun Anda
+Date    : 
+Received: 0 header
+Lampiran: []
+URL     : [http://192.0.2.10/login]
+
+Suspicion score: 90/100 (indikator, bukan probabilitas maupun kepastian)
+- Domain Reply-To berbeda dari From: penipu.example (berpotensi mengalihkan balasan/bounce)
+- URL memakai alamat IP langsung (bukan nama domain): 192.0.2.10
+- Kata mencurigakan (indikasi urgensi/kredensial): segera
+- Kata mencurigakan (indikasi urgensi/kredensial): password
+- Kata mencurigakan (indikasi urgensi/kredensial): verifikasi
+- Kata mencurigakan (indikasi urgensi/kredensial): diblokir
